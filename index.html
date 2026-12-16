@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김수현 포트폴리오</title>
+  <meta name="description" content="피지컬 AI 엔지니어를 준비하는 김수현의 프로젝트: 왜 시작했고, 막힌 곳을 어떻게 풀었는지">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<!-- 목차를 지나 스크롤하면 위에 나타나는 프로젝트 바로가기 (넓은 화면만) -->
+<nav class="chapter-nav" aria-label="프로젝트 바로가기">
+  <a class="chapter-nav-name" href="#top">김수현</a>
+  <ul>
+    <li><a href="#so101">SO-101</a></li>
+    <li><a href="#omniscan">OmniScan</a></li>
+    <li><a href="#pose">6D 포즈</a></li>
+    <li><a href="#usb">USB 검사</a></li>
+    <li><a href="#traffic">교통경찰관</a></li>
+    <li><a href="#archive-2022">2022 기록</a></li>
+  </ul>
+</nav>
+
+<div class="sheet" id="top">
+
+  <header class="hero">
+    <h1>김수현</h1>
+    <p class="role">피지컬 AI 엔지니어를 준비하고 있습니다.</p>
+    <div class="hero-body">
+      <div class="hero-text">
+        <p class="lede">카메라로 보고 로봇이 집게 만드는 과정을 시뮬레이션과 실물에서 직접 만들고, 같은 조건과 같은 채점 코드로 재서 비교합니다. 프로젝트마다 왜 시작했는지, 막힌 곳을 어떻게 풀었는지를 먼저 적었습니다.</p>
+        <ul class="contact">
+          <li><a href="https://github.com/Kimsoohyeun">GitHub</a></li>
+        </ul>
+      </div>
+      <figure class="media hero-media">
+        <div class="frame">
+          <picture>
+            <source srcset="media/so101.jpg" media="(prefers-reduced-motion: reduce)">
+            <img src="media/so101.webp" data-still="media/so101.jpg" width="640" height="240" alt="직접 조립한 SO-101 로봇팔이 막대를 집어 옮기는 모습. 왼쪽은 고정 카메라, 오른쪽은 손목 카메라 화면">
+          </picture>
+        </div>
+        <figcaption>
+          <span>대표 프로젝트인 SO-101의 첫 집어 옮기기입니다. 팔은 직접 출력·조립했고, 왼쪽은 고정 카메라, 오른쪽은 손목 카메라 화면입니다.</span>
+          <button class="motion-toggle" type="button" aria-pressed="false">움직임 멈추기</button>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <nav class="index" aria-labelledby="index-title">
+    <h2 id="index-title">프로젝트</h2>
+    <ul>
+      <li>
+        <a href="#so101">
+          <span class="index-name">SO-101 모방학습 작업 셀<span class="index-role">개인, 대표 프로젝트</span></span>
+          <span class="index-q">실물 시연만으로 배운 로봇과 시뮬 시연을 더해 배운 로봇, 실물에서는 누가 더 잘 집을까?</span>
+          <span class="index-status is-ongoing">진행 중</span>
+        </a>
+      </li>
+      <li>
+        <a href="#omniscan">
+          <span class="index-name">OmniScan-Flow<span class="index-role">4인 팀, Isaac Sim 시뮬레이션 담당</span></span>
+          <span class="index-q">겹치고 쌓여 들어오는 상자를 로봇팔 두 대가 풀어서, 바코드 면을 위로 올릴 수 있을까?</span>
+          <span class="index-status is-ongoing">진행 중</span>
+        </a>
+      </li>
+      <li>
+        <a href="#pose">
+          <span class="index-name">RGB-D 6D 포즈 추정 비교<span class="index-role">개인</span></span>
+          <span class="index-q">깊이 모양만 보는 방법과 색 무늬까지 보는 방법, 로봇이 잡기에 충분한 자세 추정은 어느 쪽일까?</span>
+          <span class="index-status is-ongoing">진행 중</span>
+        </a>
+      </li>
+      <li>
+        <a href="#usb">
+          <span class="index-name">USB 단자 불량 판별 장치<span class="index-role">부트캠프 모듈 3 미니프로젝트</span></span>
+          <span class="index-q">USB 단자 구멍이 막힌 불량을, 센서와 카메라로 사람 없이 가려낼 수 있을까?</span>
+          <span class="index-status">완료</span>
+        </a>
+      </li>
+      <li>
+        <a href="#traffic">
+          <span class="index-name">AI 4거리 교통경찰관<span class="index-role">4인 팀, MQTT 두뇌·대시보드 외 담당</span></span>
+          <span class="index-q">구급차가 교차로에서 기다리지 않게, 카메라가 신호를 정하고 로봇팔이 길을 막고 열 수 있을까?</span>
+          <span class="index-status">완료</span>
+        </a>
+      </li>
+      <li class="index-archive">
+        <a href="#archive-2022">
+          <span class="index-name">2022년 해커톤과 팀 프로젝트<span class="index-role">해커톤 1건, 팀 프로젝트 4건</span></span>
+          <span class="index-q">컴퓨터 비전, 자연어 처리, 데이터 분석 팀 기록 5건 (LG화학 해커톤 176팀 중 7위)</span>
+          <span class="index-status">완료</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main id="main">
+
+    <!-- 대표 프로젝트 -->
+    <article class="chapter" id="so101" aria-labelledby="so101-q">
+      <header class="chapter-head">
+        <p class="chapter-meta"><span class="chapter-name">SO-101 모방학습 작업 셀</span> <span class="chapter-role">개인, 대표 프로젝트</span></p>
+        <h2 id="so101-q">실물 시연만으로 배운 로봇과 시뮬 시연을 더해 배운 로봇, 실물에서는 누가 더 잘 집을까?</h2>
+        <p class="status is-ongoing">진행 중: 학습까지 마쳤고 실물 30회 평가가 남았습니다</p>
+      </header>
+      <figure class="media">
+        <div class="frame">
+          <img src="media/so101_seq.jpg" width="1440" height="360" loading="lazy" alt="실물 SO-101 시연 두 개를 시작, 집기, 옮기기, 놓기 순서로 여섯 장씩 놓은 사진">
+        </div>
+        <figcaption><span>같은 날 녹화한 실물 시연 두 개를 시작, 집기, 옮기기, 놓기 순서로 놓았습니다.</span></figcaption>
+      </figure>
+
+      <div class="stages">
+        <section class="stage">
+          <h3>왜 했나</h3>
+          <div class="stage-body prose">
+            <p>로봇 채용 공고 19개를 읽어 보니 모방학습 구현, 시뮬레이터, Sim-to-Real 경험을 자주 요구했습니다. 제게 가장 부족한 것은 모방학습 정책을 직접 학습시키고 숫자로 평가해 본 경험이었습니다.</p>
+            <p>같은 로봇과 같은 과업(막대 집어 옮기기), 같은 판정 코드 조건에서 실물 시연만으로 학습한 정책과 시뮬 시연 200개를 더해 학습한 정책을 비교하는 작업 셀을 구성했습니다. 두 정책의 실물 30회 비교 평가는 앞으로 진행할 단계입니다.</p>
+          </div>
+        </section>
+
+        <section class="stage">
+          <h3>어떻게 풀었나</h3>
+          <div class="stage-body">
+            <div class="fixes-head" aria-hidden="true"><span>막힌 곳</span><span>푼 방법</span></div>
+            <dl class="fixes">
+              <div class="fix">
+                <dt>시뮬 기준선에서 ACT가 100번 중 50번만 집었고, 실패 50번이 모두 잡기 직전에 놓친 것이었습니다.</dt>
+                <dd>
+                  <p>시연이 한쪽에 몰렸다는 가설은 구간별 시연 수(71/71/58)로 기각했습니다. 화면을 보니 잡기 약 1초 전부터 손목이 블록을 완전히 가렸습니다(시드 2개에서 확인, 100회 측정 진행 중). 그래서 실물 카메라는 수직 위가 아니라 앞쪽 비스듬한 위에 달았습니다.</p>
+                  <figure class="evidence">
+                    <a href="media/p2_fail.jpg"><img src="media/p2_fail.jpg" width="960" height="540" loading="lazy" alt="시뮬 기준선의 흰 로봇팔이 노란 블록을 집으려는 위 카메라 장면 12장. 둘째 줄에서는 손목이 블록을 덮어 보이지 않습니다"></a>
+                    <figcaption>시뮬 기준선(Franka 팔)에서 ACT가 놓친 시드 하나의 위 카메라 화면을 0.5초 간격으로 놓았습니다. 둘째 줄에서는 손목이 노란 블록을 완전히 덮고 있습니다.</figcaption>
+                  </figure>
+                </dd>
+              </div>
+              <div class="fix">
+                <dt>손목 카메라 화면이 흰 테이블 위에서 뿌옇게 나왔습니다.</dt>
+                <dd><p>과노출을 의심했지만 녹화 프레임 289장을 재 보니 포화 픽셀이 0 %였습니다. 노출을 바꿀 수 없는 카메라라 대비를 28에서 45까지 바꿔 가며 포화율을 재고, 포화가 생기기 직전인 32로 고정했습니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>시뮬 팔이 실물 시연 자세를 따라가지 못했습니다. 손목 관절만 8.65° 어긋났습니다.</dt>
+                <dd><p>시연 14,630프레임을 시뮬 관절각으로 바꿔 보니 76 %가 공식 로봇 모델(URDF)의 손목 한계 ±95° 밖이었습니다. 한계를 실물 캘리브레이션 범위로 넓혀 13개 자세 대조를 모두 통과시켰습니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>시뮬에서 그리퍼 턱 사이가 막혀 막대를 집지 못했습니다.</dt>
+                <dd><p>Isaac Sim의 URDF 변환기 소스를 읽어, 충돌 형태 설정이 특정 옵션에서만 전달되고 나머지는 통째로 볼록 껍질이 된다는 것을 찾았습니다. 옵션을 바꿔 부품 15개를 여러 볼록 조각으로 나누게 해서 턱 사이 빈 곳을 살렸습니다.</p></dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="stage stage-result">
+          <h3>결과</h3>
+          <div class="stage-body">
+            <table class="trials" id="trials">
+              <caption>시뮬 기준선: Franka 블록 집기, 조건마다 같은 시드 100회. 점 하나가 한 번의 시도이고 채운 점이 성공입니다. 같은 자리는 같은 시드라서 두 방법을 시드끼리 맞대어 볼 수 있습니다.</caption>
+              <thead>
+                <tr><th scope="col">조건</th><th scope="col">규칙 기반 (정답 위치 사용, 상한선)</th><th scope="col">ACT (시연 200개)</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p class="note">기본 조건에서 두 방법의 차이는 같은 시드 짝 비교(McNemar)로 <span class="nowrap">p = 1.8×10<sup>−15</sup></span>입니다.</p>
+
+            <h4>실물과 시뮬 SO-101 셀</h4>
+            <ul class="facts">
+              <li>실물: SO-101 리더·팔로워 캘리브레이션, 텔레옵 59.6 Hz, 시연 30개 녹화(학습에 29개, 14,630프레임), ACT 80k 스텝 학습</li>
+              <li>시뮬: Isaac Sim에 같은 셀을 만들고 실물 시연 궤적 재생 24/29 통과, 실물과 정기구학 대조 최대 0.68 mm</li>
+              <li>남은 문제: 재생에 통과한 것 중 상당수가 막대를 턱 면 사이가 아니라 턱 끝 위에 얹어 들었습니다. 실물 그리퍼와 닿는 방식이 다르다는 뜻이라, 시뮬 시연을 만들기 전에 원인을 확인하고 있습니다.</li>
+              <li>다음: 실물 30회 평가로 두 정책 비교</li>
+            </ul>
+            <p class="tools">쓴 기술: Isaac Sim 6.2, LeRobot 0.7.1(ACT), Python, NumPy, pytest, Ubuntu 24.04</p>
+            <p class="repo">저장소 비공개, 문제 해결 기록 23건 포함</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- OmniScan -->
+    <article class="chapter" id="omniscan" aria-labelledby="omniscan-q">
+      <header class="chapter-head">
+        <p class="chapter-meta"><span class="chapter-name">OmniScan-Flow</span> <span class="chapter-role">4인 팀에서 Isaac Sim 시뮬레이션 담당</span></p>
+        <h2 id="omniscan-q">겹치고 쌓여 들어오는 상자를 로봇팔 두 대가 풀어서, 바코드 면을 위로 올릴 수 있을까?</h2>
+        <p class="status is-ongoing">진행 중: 실물 장비를 만들기 전 시뮬레이션 단계</p>
+      </header>
+      <figure class="media">
+        <div class="frame">
+          <picture>
+            <source srcset="media/omniscan.jpg" media="(prefers-reduced-motion: reduce)">
+            <img src="media/omniscan.webp" data-still="media/omniscan.jpg" width="420" height="236" loading="lazy" alt="Isaac Sim에서 노란 팔과 주황 팔이 벨트 위 상자 더미를 처리하는 모습">
+          </picture>
+        </div>
+        <figcaption>
+          <span>Isaac Sim 시뮬레이션 화면입니다. 노란 팔이 더미를 풀고, 주황 팔이 바코드 면을 찾습니다.</span>
+          <button class="motion-toggle" type="button" aria-pressed="false">움직임 멈추기</button>
+        </figcaption>
+      </figure>
+
+      <div class="stages">
+        <section class="stage">
+          <h3>왜 했나</h3>
+          <div class="stage-body prose">
+            <p>물류 현장에서 컨베이어 위 바코드를 읽는 일은 이미 자동화돼 있습니다. 하지만 물건이 겹치고 쌓여 들어오면, 하나씩 떼어 바코드 면이 위로 가게 놓는 일은 아직 사람이 합니다.</p>
+            <p>실물 장비를 만들기 전에 팔 배치, 카메라 자리, 동작 순서가 실제로 되는지 Isaac Sim에서 처음부터 끝까지 돌려 확인하는 일을 맡았습니다. 성공률을 재는 MuJoCo 시뮬레이션은 다른 팀원이 맡았습니다.</p>
+          </div>
+        </section>
+
+        <section class="stage">
+          <h3>어떻게 풀었나</h3>
+          <div class="stage-body">
+            <div class="fixes-head" aria-hidden="true"><span>막힌 곳</span><span>푼 방법</span></div>
+            <dl class="fixes">
+              <div class="fix">
+                <dt>바코드 면을 올리려면 상자를 넘어가는 각까지 기울여야 하는데, 스캔 자리에서는 팔꿈치 한계로 50°까지만 기울어졌습니다.</dt>
+                <dd><p>속 물건 배치 3,000가지로 넘어가는 각을 계산했습니다(중앙값 51°, 1.6 %가 64° 초과). 받침을 어깨에서 280 mm 떨어진 곳에 두어 64°까지 기울이고, 그래도 안 넘어가면 180° 돌려 반대로 굴리게 해서 3,000가지 모두 넘어가게 했습니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>밀어서 더미를 풀면 상자가 돌아갔습니다.</dt>
+                <dd><p>푸셔 폭을 바꿔 무작위 상자 12개로 쟀습니다. 14 mm는 최대 52°, 30 mm는 23°, 60 mm는 0.2° 이하로 돌아가서 60 mm 푸셔를 달았습니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>턴테이블 촬영 영상이 모두 검게 나왔습니다.</dt>
+                <dd><p>손목 카메라가 비켜 선 다른 팔의 아래팔 속에 들어가 있었습니다. 실물이었다면 두 팔이 부딪혔을 상황이라, 자세를 찾을 때 다른 팔을 장애물로 넣어 카메라가 114 mm 이상 떨어지게 했습니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>작은 바코드를 엉뚱한 값으로 읽었습니다.</dt>
+                <dd><p>막대 하나가 3픽셀일 때 OpenCV가 다른 규격(EAN-8)으로 잘못 읽은 것이라, EAN-13만 받고 체크 숫자를 확인하게 했습니다.</p></dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="stage stage-result">
+          <h3>결과</h3>
+          <div class="stage-body">
+            <table class="results">
+              <caption>더미 하나(크기가 다른 상자 5개, 2층)를 처음부터 끝까지 처리한 시뮬레이션 실행</caption>
+              <tbody>
+                <tr><th scope="row">판정</th><td>5개 모두 맞음, 처리 실패 0</td></tr>
+                <tr><th scope="row">집기, 굴리기, 떨어뜨림</th><td>22번, 8번(모두 넘어감), 0번</td></tr>
+                <tr><th scope="row">벨트에 놓은 오차</th><td>0.3~0.8 mm, 0.1~0.5°</td></tr>
+                <tr><th scope="row">자동 라벨 IoU</th><td>평균 0.989 (턴테이블 12방향)</td></tr>
+              </tbody>
+            </table>
+            <p class="note">모두 Isaac Sim 시뮬레이션 결과이고 실물에서 잰 값이 아닙니다. 상자 위치는 시뮬레이션 정답값을 썼고, 배치 하나로 돌린 결과라 성공률이 아닙니다.</p>
+            <p class="tools">쓴 기술: Isaac Sim 6.2, Python, NumPy(역기구학 직접 풀이), OpenCV, PyTorch(ResNet18)</p>
+            <p class="repo"><a href="https://github.com/jangjunseo05/OmniScan/tree/main/docs/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4" data-print-url="https://github.com/jangjunseo05/OmniScan/tree/main/docs/포트폴리오">팀 저장소의 시뮬레이션 정리 보기</a></p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- 6D 포즈 -->
+    <article class="chapter" id="pose" aria-labelledby="pose-q">
+      <header class="chapter-head">
+        <p class="chapter-meta"><span class="chapter-name">RGB-D 6D 포즈 추정 비교</span> <span class="chapter-role">개인</span></p>
+        <h2 id="pose-q">깊이 모양만 보는 방법과 색 무늬까지 보는 방법, 로봇이 잡기에 충분한 자세 추정은 어느 쪽일까?</h2>
+        <p class="status is-ongoing">진행 중: 5주 계획 중 3주차까지 완료</p>
+      </header>
+      <figure class="media">
+        <div class="frame">
+          <picture>
+            <source srcset="media/pose.jpg" media="(prefers-reduced-motion: reduce)">
+            <img src="media/pose.webp" data-still="media/pose.jpg" width="960" height="262" loading="lazy" alt="같은 장면에서 정답 포즈, ICP 추정, FoundationPose 추정을 나란히 비교한 그림">
+          </picture>
+        </div>
+        <figcaption>
+          <span>같은 장면의 정답(초록)과 두 방법의 추정(분홍). 왼쪽부터 정답, ICP, FoundationPose.</span>
+          <button class="motion-toggle" type="button" aria-pressed="false">움직임 멈추기</button>
+        </figcaption>
+      </figure>
+
+      <div class="stages">
+        <section class="stage">
+          <h3>왜 했나</h3>
+          <div class="stage-body prose">
+            <p>로봇이 물체를 잡으려면 물체의 위치와 방향(6D 포즈)을 알아야 합니다. 포즈가 얼마나 틀리면 잡기에 실패하는지 알고 싶어서, 직접 구현한 ICP와 FoundationPose를 같은 장면과 같은 채점으로 비교하고, 다음 단계에서 MuJoCo 잡기 100회로 이어 가고 있습니다.</p>
+          </div>
+        </section>
+
+        <section class="stage">
+          <h3>어떻게 풀었나</h3>
+          <div class="stage-body">
+            <div class="fixes-head" aria-hidden="true"><span>막힌 곳</span><span>푼 방법</span></div>
+            <dl class="fixes">
+              <div class="fix">
+                <dt>표면 맞춤 지표(ADD-S)는 98 %가 통과인데, 회전이 10° 넘게 틀린 경우가 25~39 %였습니다.</dt>
+                <dd><p>ADD-S가 겉모양이 대칭인 물체의 뒤집힘을 벌점 없이 넘긴다는 것을 찾았습니다. 둥근 캔은 축 방향만 보는 식으로 대칭을 고려한 회전 오차를 따로 두어 비교 기준으로 삼았습니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>ICP가 넘어져 누운 상자와 많이 가려진 물체에서 실패했습니다(900건 중 15건).</dt>
+                <dd><p>실패를 두 종류로 나눴습니다. 누운 상자는 "서 있다"는 가정으로 만든 초기값 때문이었고, 가려진 물체는 보이는 면이 작아서였습니다. FoundationPose는 이 가정 없이 수백 개의 방향 가설에서 시작합니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>FoundationPose는 GPU가 필요해서 ICP와 같은 환경에서 돌릴 수 없었습니다.</dt>
+                <dd><p>노트북 GPU의 Docker 컨테이너(WSL)에서 돌리되, 저장된 같은 장면 파일, 같은 시드의 깊이 노이즈, 같은 채점 함수를 쓰게 해서 두 방법을 그대로 맞비교했습니다.</p></dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="stage stage-result">
+          <h3>결과</h3>
+          <div class="stage-body">
+            <table class="results">
+              <caption>같은 100개 장면(물체 300개), 깊이 노이즈 0 / 2 / 5 mm</caption>
+              <thead>
+                <tr><th scope="col">방법</th><th scope="col">회전 10° 초과 (대칭 고려)</th><th scope="col">물체 1개당 시간</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ICP (직접 구현, CPU)</th><td>18 / 20 / 28 %</td><td>0.3~0.5 s</td></tr>
+                <tr><th scope="row">FoundationPose (GPU)</th><td>1 / 1 / 1 %</td><td>2.9 s</td></tr>
+              </tbody>
+            </table>
+            <p class="note">FoundationPose는 회전 오류를 1 %로 줄였지만 8~9배 느립니다. 틀린 7건은 모두 머스터드 병의 앞뒤 뒤집힘이었습니다. 다음은 추정한 포즈로 파지 자세를 계산해 MuJoCo에서 잡기 100회를 돌리는 것입니다.</p>
+            <p class="tools">쓴 기술: MuJoCo, YCB 물체, NumPy, SciPy, FoundationPose(PyTorch), Docker, WSL2, pytest</p>
+            <p class="repo">저장소 비공개</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- USB 검사 -->
+    <article class="chapter" id="usb" aria-labelledby="usb-q">
+      <header class="chapter-head">
+        <p class="chapter-meta"><span class="chapter-name">USB 단자 불량 판별 장치</span> <span class="chapter-role">부트캠프 모듈 3 미니프로젝트</span></p>
+        <h2 id="usb-q">USB 단자 구멍이 막힌 불량을, 센서와 카메라로 사람 없이 가려낼 수 있을까?</h2>
+        <p class="status">완료</p>
+      </header>
+      <figure class="media">
+        <div class="frame">
+          <picture>
+            <source srcset="media/usb.jpg" media="(prefers-reduced-motion: reduce)">
+            <img src="media/usb.webp" data-still="media/usb.jpg" width="720" height="225" loading="lazy" alt="왼쪽은 YOLO 판정 화면, 오른쪽은 아두이노 LED가 판정 결과를 표시하는 실제 장치">
+          </picture>
+        </div>
+        <figcaption>
+          <span>왼쪽은 프로그램의 YOLO 판정, 오른쪽은 실제 장치의 LED 표시입니다.</span>
+          <button class="motion-toggle" type="button" aria-pressed="false">움직임 멈추기</button>
+        </figcaption>
+      </figure>
+
+      <div class="stages">
+        <section class="stage">
+          <h3>왜 했나</h3>
+          <div class="stage-body prose">
+            <p>부트캠프 모듈 3 미니프로젝트로, 광센서가 물건 도착을 알리면 카메라가 판정하고 아두이노 LED로 결과를 표시하는 자동 검사 장치를 구현했습니다. USB-A, B, C 단자의 정상과 구멍이 막힌 불량 여섯 가지 상태를 사람 개입 없이 가려낼 수 있는지 확인했습니다.</p>
+          </div>
+        </section>
+
+        <section class="stage">
+          <h3>어떻게 풀었나</h3>
+          <div class="stage-body">
+            <div class="fixes-head" aria-hidden="true"><span>막힌 곳</span><span>푼 방법</span></div>
+            <dl class="fixes">
+              <div class="fix">
+                <dt>학습하지 않은 물체(감긴 케이블, 점퍼선)를 단자로 판정했고, 받침대 밖 물체(0.90)가 진짜 단자(0.79)보다 점수가 높았습니다.</dt>
+                <dd><p>원인은 화면 전체에서 점수 1등 상자만 쓴 코드와, 배경 사진이 0장인 학습 데이터였습니다. 받침대 자리가 고정이라는 점을 이용해 판정 구역과 상자 크기로 걸렀고, 배경 사진을 넣은 재학습은 남은 과제로 적어 두었습니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>첫 판정 뒤로 다음 감지가 되지 않았습니다.</dt>
+                <dd><p>코드 문제처럼 보였지만 아두이노로 핀을 직접 재 보니 센서에 5 V가 들어가지 않아 신호선이 떠 있었습니다. 가장 오래 걸린 문제였고, 배선을 고쳐 해결했습니다.</p></dd>
+              </div>
+            </dl>
+            <p class="note">사진은 직접 찍었고, 라벨은 YOLO-World와 직접 학습한 단자 위치 모델로 자동으로 만든 뒤 사람이 검수했습니다.</p>
+          </div>
+        </section>
+
+        <section class="stage stage-result">
+          <h3>결과</h3>
+          <div class="stage-body">
+            <table class="results">
+              <caption>시연에 쓴 YOLO26s 모델 (입력 1280 px, 학습 840장)</caption>
+              <tbody>
+                <tr><th scope="row">mAP50</th><td>1.000 (검증 60장)</td></tr>
+                <tr><th scope="row">mAP50-95</th><td>0.879</td></tr>
+                <tr><th scope="row">시연</th><td>A, B, C 단자의 정상과 불량 여섯 가지를 장치에서 판정</td></tr>
+              </tbody>
+            </table>
+            <p class="note">검증 사진이 60장뿐이고 학습 사진과 같은 장면에서 찍혀, 처음 보는 환경에서는 점수가 이보다 낮을 수 있습니다.</p>
+            <p class="tools">쓴 기술: YOLO26s(Ultralytics), OpenCV, Arduino UNO, PlatformIO, pyserial</p>
+            <p class="repo"><a href="https://github.com/Kimsoohyeun/usb-yolo-inspection">저장소 보기</a></p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- 교통경찰관 -->
+    <article class="chapter" id="traffic" aria-labelledby="traffic-q">
+      <header class="chapter-head">
+        <p class="chapter-meta"><span class="chapter-name">AI 4거리 교통경찰관</span> <span class="chapter-role">4인 팀에서 MQTT 두뇌·대시보드 외 담당</span></p>
+        <h2 id="traffic-q">구급차가 교차로에서 기다리지 않게, 카메라가 신호를 정하고 로봇팔이 길을 막고 열 수 있을까?</h2>
+        <p class="status">완료</p>
+      </header>
+
+      <div class="stages">
+        <section class="stage">
+          <h3>왜 했나</h3>
+          <div class="stage-body prose">
+            <p>미니 4거리 교차로에서 카메라가 센 대기 차량 수로 신호를 바꾸고, 구급차가 오면 그 방향을 먼저 열어 주는 긴급차량 우선 통행을 로봇팔 신호수로 보여 주는 팀 과제입니다.</p>
+            <p>저는 로봇팔 펌웨어와 MQTT↔시리얼 브리지, 교차로 카메라 YOLO, 웹캠 수신호 인식, 구급차를 따라가는 5축 트래킹 암을 맡았습니다.</p>
+          </div>
+        </section>
+
+        <section class="stage">
+          <h3>어떻게 풀었나</h3>
+          <div class="stage-body">
+            <p class="stage-lead">실제로 겪은 장애 기록이 아니라, 설계 단계에서 예상 위험에 대비해 미리 정해 구현한 안전장치입니다.</p>
+            <div class="fixes-head" aria-hidden="true"><span>생길 수 있는 위험</span><span>정한 안전장치</span></div>
+            <dl class="fixes">
+              <div class="fix">
+                <dt>브리지나 네트워크가 끊기면 팔이 길을 연 채로 남을 수 있습니다.</dt>
+                <dd><p>아두이노가 2초 동안 명령을 받지 못하면 스스로 차단 자세(빨간 신호)로 가게 했습니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>구급차를 한 번 잘못 보면 신호가 바로 바뀔 수 있습니다.</dt>
+                <dd><p>구급차가 연속 5프레임 이상 탐지될 때만 알리게 했습니다.</p></dd>
+              </div>
+              <div class="fix">
+                <dt>교차로 가운데에 차가 남아 있는데 다른 방향을 열면 부딪힙니다.</dt>
+                <dd><p>가운데 위 거리 센서(VL53L0X)가 바닥보다 20 mm 이상 가깝게 재면 점유를 알리게 했고, 두뇌는 점유 동안 신호를 넘기지 않습니다.</p></dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="stage stage-result">
+          <h3>결과</h3>
+          <div class="stage-body">
+            <ul class="facts">
+              <li>대기 차량 수에 따라 초록 시간이 달라지는 자동 신호</li>
+              <li>가운데에 차가 있으면 신호가 넘어가지 않는 꼬리물기 방지</li>
+              <li>구급차가 오면 그 방향을 먼저 여는 우선 통행</li>
+              <li>관제사 수신호를 팔이 따라 하는 수동 지휘, 대시보드 비상정지</li>
+            </ul>
+            <p class="tools">쓴 기술: YOLOv8n, MediaPipe Pose, Arduino(PlatformIO), MQTT(Mosquitto), pyserial</p>
+            <p class="repo">저장소 비공개</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- 2022년 해커톤과 팀 프로젝트 -->
+    <section class="chapter archive" id="archive-2022" aria-labelledby="archive-2022-title">
+      <header class="chapter-head">
+        <p class="chapter-meta"><span class="chapter-role">해커톤 1건, 팀 프로젝트 4건</span></p>
+        <h2 id="archive-2022-title">2022년 해커톤과 팀 프로젝트</h2>
+        <p class="archive-intro">로봇 작업 셀 이전에 팀으로 수행한 컴퓨터 비전, 자연어 처리, 데이터 분석 기록입니다.</p>
+      </header>
+
+      <div class="archive-list">
+
+        <!-- (a) LG화학 해커톤 -->
+        <article class="archive-item archive-item-featured">
+          <header class="archive-item-head">
+            <div>
+              <h3>LG화학 입자 형태 분석 모델 개발 해커톤</h3>
+              <p class="archive-meta">2022.07~08, 5인 팀</p>
+            </div>
+            <p class="rank-mark"><span class="rank-label">팀 성과</span> <strong>176팀 중 7위</strong></p>
+          </header>
+          <div class="archive-item-body has-visual">
+            <dl class="archive-steps">
+              <div>
+                <dt>문제</dt>
+                <dd>유체 사진 속 개별 입자의 윤곽을 구분하는 인스턴스 분할 과제였습니다. 입자 모양이 균일하지 않고 표면과의 거리에 따라 선명도가 다르며 서로 겹치는 입자도 많았습니다(학습 520장, 입자 라벨 4,477개, 테스트 350장, 1280×1024).</dd>
+              </div>
+              <div>
+                <dt>시도</dt>
+                <dd>MMDetection 환경에서 분할 모델, 데이터 증강, 백본(ResNet strikes back 등), 옵티마이저 조합을 조건별로 비교했습니다.</dd>
+              </div>
+              <div class="is-result">
+                <dt>결과</dt>
+                <dd>팀 최종 구성으로 Cascade Mask R-CNN, Random Flip, Adadelta 조합을 채택해 제출했습니다.</dd>
+              </div>
+            </dl>
+            <figure class="media archive-visual">
+              <div class="frame">
+                <img src="media/archive_particle.jpg" width="960" height="768" loading="lazy" alt="발표 자료에 실린 유체 속 개별 입자 분할 예시. 입자 윤곽 마스크와 경계 상자가 함께 표시돼 있습니다">
+              </div>
+              <figcaption><span>발표 자료의 입자 분할 예시입니다. 유체 속 개별 입자의 윤곽과 경계 상자가 함께 표시돼 있습니다.</span></figcaption>
+            </figure>
+          </div>
+          <p class="tools">쓴 기술: MMDetection, Cascade Mask R-CNN, PyTorch</p>
+        </article>
+
+        <!-- (b) 분리수거 객체 인식과 Android 앱 -->
+        <article class="archive-item">
+          <header class="archive-item-head">
+            <div>
+              <h3>분리수거 객체 인식과 Android 앱</h3>
+              <p class="archive-meta">2022, 4인 팀, 팀장</p>
+            </div>
+          </header>
+          <div class="archive-item-body has-visual">
+            <dl class="archive-steps">
+              <div>
+                <dt>문제</dt>
+                <dd>AI Hub 생활 폐기물 데이터는 사진 한 장에 물체 하나가 찍힌 경우가 대부분이어서, 여러 물체가 함께 놓인 장면에서는 탐지 성능이 크게 떨어졌습니다. 원본 해상도와 라벨 좌표 형식도 YOLOv5 입력 규격과 달랐습니다.</dd>
+              </div>
+              <div>
+                <dt>시도</dt>
+                <dd>YOLOv5를 기준으로 TACO 1,500장(80종)과 AI Hub 데이터를 8개 품목으로 재분류했습니다. 비율을 유지해 축소한 뒤 640×640 검은 패딩을 채우고, 패딩 크기에 맞춰 라벨 좌표를 변환했습니다. TACO 데이터로 사전학습한 뒤 전이학습을 진행하고 Android 앱으로 시연을 구성했습니다.</dd>
+              </div>
+              <div class="is-result">
+                <dt>결과</dt>
+                <dd>다중 물체 장면을 포함한 8개 품목 분리수거 탐지 파이프라인과 Android 시연을 팀으로 완성했습니다.</dd>
+              </div>
+            </dl>
+            <figure class="media archive-visual">
+              <div class="frame">
+                <img src="media/archive_recycle.jpg" width="855" height="828" loading="lazy" alt="발표 자료에 실린 여러 재활용품의 다중 물체 분리수거 탐지 결과 예시">
+              </div>
+              <figcaption><span>발표 자료의 다중 물체 분리수거 탐지 예시입니다.</span></figcaption>
+            </figure>
+          </div>
+          <p class="tools">쓴 기술: YOLOv5, OpenCV, Python, Android</p>
+        </article>
+
+        <!-- (c) 흉부 X선 14개 소견 탐지 -->
+        <article class="archive-item">
+          <header class="archive-item-head">
+            <div>
+              <h3>흉부 X선 14개 소견 탐지</h3>
+              <p class="archive-meta">2022, 4인 팀</p>
+            </div>
+          </header>
+          <div class="archive-item-body has-visual">
+            <dl class="archive-steps">
+              <div>
+                <dt>문제</dt>
+                <dd>정상 영상을 제외한 학습용 4,394장(라벨 36,096개)에 14개 소견이 섞여 있었고, 소견별 표본 수가 최소 226개에서 최대 7,162개까지 크게 치우쳐 있었습니다. 일부 잘못된 바운딩 박스 좌표(높이 0)로 학습이 중단되는 문제도 발견해 정제했습니다.</dd>
+              </div>
+              <div>
+                <dt>시도</dt>
+                <dd>COCO, Pascal VOC, TFRecord 형식으로 변환해 YOLOX, Faster R-CNN, EfficientDet 세 모델을 비교했습니다. 미증강 조건 외에 회전·반전·확대·CutMix·CLAHE·Mosaic 등 복합 증강과, 소수 클래스(라벨 1·12) 표본 수를 보완한 별도 조건을 실험했습니다.</dd>
+              </div>
+              <div class="is-result">
+                <dt>결과</dt>
+                <dd>Kaggle 제출 점수 기준으로 팀 최고 기록은 복합 증강을 적용한 YOLOX의 <strong>0.147</strong>(미증강 0.021)이었고, 일부 클래스 표본 수를 조정한 별도 조건에서는 0.070이 나왔습니다.</dd>
+              </div>
+            </dl>
+            <div class="xray-card" role="region" aria-labelledby="xray-chart-title">
+              <p class="xray-title" id="xray-chart-title">Kaggle 제출 점수 비교 (YOLOX 조건별)</p>
+              <dl class="xray-bars">
+                <div class="xray-row">
+                  <dt>미증강 (4,394장)</dt>
+                  <dd><span class="xray-track" aria-hidden="true"><span class="xray-fill" style="width: 14.3%"></span></span><span class="xray-val">0.021</span></dd>
+                </div>
+                <div class="xray-row">
+                  <dt>기본 증강 (회전·반전·확대)</dt>
+                  <dd><span class="xray-track" aria-hidden="true"><span class="xray-fill" style="width: 46.3%"></span></span><span class="xray-val">0.068</span></dd>
+                </div>
+                <div class="xray-row is-best">
+                  <dt>복합 증강 (CutMix·CLAHE·Mosaic 등)</dt>
+                  <dd><span class="xray-track" aria-hidden="true"><span class="xray-fill" style="width: 100%"></span></span><span class="xray-val">0.147</span></dd>
+                </div>
+                <div class="xray-row">
+                  <dt>소수 클래스 보완 별도 조건</dt>
+                  <dd><span class="xray-track" aria-hidden="true"><span class="xray-fill" style="width: 47.6%"></span></span><span class="xray-val">0.070</span></dd>
+                </div>
+              </dl>
+              <p class="xray-sub">같은 조건 비교 참고(미증강 / 기본 / 복합): Faster R-CNN 0.012 / 0.098 / 0.013, EfficientDet 0.038 / 0.046 / 0.052. 모두 대회 제출 점수이며 정확도나 의료 성능 지표가 아닙니다.</p>
+            </div>
+          </div>
+          <p class="tools">쓴 기술: YOLOX, Faster R-CNN, EfficientDet, COCO, Pascal VOC, TFRecord</p>
+        </article>
+
+        <!-- (d) 영어 논문 번역·요약 -->
+        <article class="archive-item">
+          <header class="archive-item-head">
+            <div>
+              <h3>영어 논문 번역·요약 웹 파이프라인</h3>
+              <p class="archive-meta">2022, 5인 팀</p>
+            </div>
+          </header>
+          <div class="archive-item-body">
+            <dl class="archive-steps">
+              <div>
+                <dt>문제</dt>
+                <dd>딥러닝·머신러닝 영어 논문을 빠르게 읽고 핵심 내용을 정리하기 어려운 점을 번역과 요약을 이어 주는 흐름으로 풀고자 했습니다.</dd>
+              </div>
+              <div>
+                <dt>시도</dt>
+                <dd>AI Hub 기술과학 한영 병렬 자료(데이터셋 규모 15만 5천 건)와 OA 논문 요약 자료(데이터셋 규모 18만 건)를 활용했습니다. 번역 모델로 mBART-50을, 요약 모델로 KoBART와 T5를 검토하고 웹 파이프라인으로 연결했습니다.</dd>
+              </div>
+              <div class="is-result">
+                <dt>결과</dt>
+                <dd>AlexNet 논문의 초록과 서론을 입력해 한국어 번역과 요약 출력 예시를 확인하는 웹 파이프라인을 팀으로 구현했습니다.</dd>
+              </div>
+            </dl>
+          </div>
+          <p class="tools">쓴 기술: mBART-50, KoBART, T5, Python</p>
+        </article>
+
+        <!-- (e) 알라딘 베스트셀러와 중고 도서 데이터 분석 -->
+        <article class="archive-item">
+          <header class="archive-item-head">
+            <div>
+              <h3>알라딘 베스트셀러와 중고 도서 데이터 분석</h3>
+              <p class="archive-meta">2022, 5인 팀</p>
+            </div>
+          </header>
+          <div class="archive-item-body">
+            <dl class="archive-steps">
+              <div>
+                <dt>문제</dt>
+                <dd>웹 수집한 베스트셀러 표본(2011~2021년 3·6·9·12월 5주차)에서 중고 판매 예상가 항목이 대량으로 비어 있어, 결측행을 제외하면 분석 표본 손실이 컸습니다.</dd>
+              </div>
+              <div>
+                <dt>시도</dt>
+                <dd>재고 수량, 신간 여부, 정가, Sales Point, 평점, 분야를 입력으로 랜덤 포레스트 회귀 모델(교차 검증 3회)을 학습해 누락된 중고 판매 예상가 3,542건을 보완했습니다.</dd>
+              </div>
+              <div class="is-result">
+                <dt>결과</dt>
+                <dd>회귀 모델의 검증 평균 절대 오차(MAE)는 895.22원(학습 749.05원)이었습니다. 판매 순위 표본에서는 소설/시/희곡이 전 분기 1위였고, 3·9월은 만화, 6·12월은 외국어 분야가 각각 빈도 2위로 나타났습니다. 결측 보완 추정값이 포함된 분석이며 실제 중고 거래가가 아닙니다.</dd>
+              </div>
+            </dl>
+          </div>
+          <p class="tools">쓴 기술: Python, scikit-learn(Random Forest), pandas</p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="closing">
+  <div class="closing-inner">
+    <section class="closing-habits" aria-labelledby="habits-title">
+      <h2 id="habits-title">이렇게 일합니다</h2>
+      <dl class="habits">
+        <div>
+          <dt>같은 조건에서 비교합니다.</dt>
+          <dd>방법을 바꿀 때 장면, 시드, 채점 코드를 고정하고 여러 번 돌려 숫자로 비교합니다.</dd>
+        </div>
+        <div>
+          <dt>막힌 곳은 기록합니다.</dt>
+          <dd>증상, 가설과 검증, 원인, 조치, 숫자로 된 결과 순서로 남깁니다. SO-101 프로젝트에 23건, USB 검사에 9건이 있습니다.</dd>
+        </div>
+        <div>
+          <dt>숫자의 한계도 같이 적습니다.</dt>
+          <dd>시뮬레이션 결과인지, 검증 데이터가 같은 날 찍은 것인지처럼 숫자를 읽을 때 알아야 할 조건을 함께 씁니다.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="closing-stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">다뤄 본 도구</h2>
+      <dl class="stack">
+        <div><dt>로봇·시뮬</dt><dd>Isaac Sim 6.2, MuJoCo, LeRobot(ACT), SO-101, URDF</dd></div>
+        <div><dt>비전</dt><dd>YOLO, OpenCV, FoundationPose, MediaPipe, ICP 직접 구현</dd></div>
+        <div><dt>하드웨어</dt><dd>Arduino, ESP32, 서보, 광센서·거리 센서, 3D 프린팅</dd></div>
+        <div><dt>통신·개발</dt><dd>Python, PyTorch, MQTT, 시리얼, Docker, WSL2, Ubuntu, pytest, Git</dd></div>
+      </dl>
+    </section>
+
+    <section class="closing-contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">연락처</h2>
+      <ul class="contact-final">
+        <li><a href="https://github.com/Kimsoohyeun">github.com/Kimsoohyeun</a></li>
+      </ul>
+    </section>
+
+    <p class="updated">마지막 갱신 2026년 12월 16일. 수치는 각 저장소 기록과 2022년 발표 자료에서 옮겼습니다.</p>
+  </div>
+</footer>
+
+<script>
+  // P2 시뮬 기준선: 조건별 100회 결과 (시드 오름차순, 1 = 성공). tools/p2_trials.py로 만든 값.
+  const TRIALS = {"rule_oracle/base": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "rule_oracle/lighting": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "rule_oracle/distractors": "1111111111111111111111111111111111111111111111111111111111111110011111111111111101111111111111111111", "rule_oracle/unseen_placement": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111011", "act/base": "0011101111010110110101100111010110011000001100101011110110110110000010110010011000101011101000010000", "act/lighting": "0001100101001000010110001100010100001000000010011000101000000011000001000110010010100000000100000001", "act/distractors": "0000001100010100100000000000000000000000000000000000000000100000000000000100000100100000000000000001", "act/unseen_placement": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"};
+
+  const CONDITIONS = [
+    ["base", "기본"],
+    ["lighting", "조명 변화"],
+    ["distractors", "방해물"],
+    ["unseen_placement", "처음 보는 배치"],
+  ];
+  const METHODS = [["rule_oracle", "규칙 기반"], ["act", "ACT"]];
+  const GRID = 10;      // 10 x 10 = 100회
+  const PITCH = 10;     // 점 간격 (SVG 단위)
+  const RADIUS = 3.6;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canObserve = "IntersectionObserver" in window;
+
+  function trialGrid(bits, label) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const wins = [...bits].filter((b) => b === "1").length;
+    svg.setAttribute("viewBox", `0 0 ${GRID * PITCH} ${GRID * PITCH}`);
+    svg.setAttribute("class", "trial-grid");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `${label}: 100회 중 ${wins}회 성공`);
+    [...bits].forEach((b, i) => {
+      const c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", (i % GRID) * PITCH + PITCH / 2);
+      c.setAttribute("cy", Math.floor(i / GRID) * PITCH + PITCH / 2);
+      c.setAttribute("r", RADIUS);
+      c.setAttribute("class", b === "1" ? "ok" : "miss");
+      c.style.setProperty("--i", i);   // 시드 순서대로 채워지게 하는 지연값
+      svg.appendChild(c);
+    });
+    return { svg, wins };
+  }
+
+  function buildTrials() {
+    const table = document.querySelector("#trials");
+    const tbody = table.querySelector("tbody");
+    for (const [condKey, condName] of CONDITIONS) {
+      const row = document.createElement("tr");
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = condName;
+      row.appendChild(th);
+      for (const [methodKey, methodName] of METHODS) {
+        const td = document.createElement("td");
+        const cell = document.createElement("div");
+        cell.className = "trial-cell";
+        const { svg, wins } = trialGrid(TRIALS[`${methodKey}/${condKey}`], `${condName}, ${methodName}`);
+        const count = document.createElement("span");
+        count.className = "trial-count";
+        count.textContent = `${wins}/100`;
+        count.setAttribute("aria-hidden", "true");
+        cell.append(svg, count);
+        td.appendChild(cell);
+        row.appendChild(td);
+      }
+      tbody.appendChild(row);
+    }
+
+    // 페이지에서 움직이는 곳은 여기 하나: 표가 화면에 들어오면 100회가 시드 순서대로 채워진다.
+    if (reduceMotion || !canObserve) return;
+    document.documentElement.classList.add("js-anim");
+    const runTrials = () => table.classList.add("is-run");
+    const rect = table.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      runTrials();
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting || e.boundingClientRect.top < window.innerHeight)) {
+        runTrials();
+        io.disconnect();
+      }
+    }, { threshold: 0.05 });
+    io.observe(table);
+  }
+
+  // 움직이는 그림(애니메이션 WebP)을 멈추고 다시 재생하는 버튼. 멈추면 같은 장면의 정지 사진으로 바꾼다.
+  function setupMotionToggles() {
+    for (const button of document.querySelectorAll(".motion-toggle")) {
+      const img = button.closest("figure").querySelector("img[data-still]");
+      const animated = img.getAttribute("src");
+      button.addEventListener("click", () => {
+        const paused = button.getAttribute("aria-pressed") === "true";
+        img.setAttribute("src", paused ? animated : img.dataset.still);
+        button.setAttribute("aria-pressed", String(!paused));
+        button.textContent = paused ? "움직임 멈추기" : "다시 재생";
+      });
+    }
+  }
+
+  // 목차를 지나면 위쪽 바로가기를 보이고, 지금 읽는 프로젝트를 표시한다.
+  function setupChapterNav() {
+    if (!canObserve) return;
+    const nav = document.querySelector(".chapter-nav");
+    const index = document.querySelector(".index");
+    const links = new Map(
+      [...nav.querySelectorAll("ul a")].map((a) => [a.getAttribute("href").slice(1), a])
+    );
+
+    new IntersectionObserver(([entry]) => {
+      const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      nav.classList.toggle("is-shown", passed);
+    }).observe(index);
+
+    const spy = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const a of links.values()) a.removeAttribute("aria-current");
+        links.get(entry.target.id)?.setAttribute("aria-current", "true");
+      }
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    for (const chapter of document.querySelectorAll(".chapter")) spy.observe(chapter);
+    spy.observe(document.querySelector(".closing"));   // 맺음에 오면 표시를 지운다
+  }
+
+  // 인쇄 시에는 움직이는 WebP 대신 정지 대표 사진을 사용해 선명하게 출력한다.
+  function setupPrintStills() {
+    const animatedImgs = [...document.querySelectorAll("img[data-still]")];
+    const origSrc = new Map(animatedImgs.map((img) => [img, img.getAttribute("src")]));
+    window.addEventListener("beforeprint", () => {
+      for (const img of animatedImgs) img.setAttribute("src", img.dataset.still);
+    });
+    window.addEventListener("afterprint", () => {
+      for (const [img, src] of origSrc) img.setAttribute("src", src);
+    });
+  }
+
+  buildTrials();
+  setupMotionToggles();
+  setupChapterNav();
+  setupPrintStills();
+</script>
+</body>
+</html>
